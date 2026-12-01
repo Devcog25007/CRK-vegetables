@@ -1,0 +1,92 @@
+/* ===== FX layer: extra motion & special effects ===== */
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;background:linear-gradient(90deg,var(--leaf),var(--gold),var(--red));transform-origin:left;transform:scaleX(var(--sp,0));pointer-events:none}
+section{position:relative}
+/* ambient floating orbs on light sections */
+.light{overflow:hidden;isolation:isolate}
+.light::before,.light::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:orb 18s ease-in-out infinite alternate}
+.light::before{width:420px;height:420px;left:-140px;top:10%;background:radial-gradient(circle,rgba(217,164,65,.35),transparent 70%)}
+.light::after{width:360px;height:360px;right:-120px;bottom:5%;background:radial-gradient(circle,rgba(111,168,58,.22),transparent 70%);animation-duration:22s}
+@keyframes orb{to{transform:translate(80px,-60px) scale(1.15)}}
+/* section titles: word mask reveal */
+.js .title.words{opacity:1!important;transform:none!important}
+.title .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.title .w>i{display:inline-block;font-style:inherit;transform:translateY(110%) rotate(6deg);opacity:0;transition:transform 1.1s var(--ease),opacity 1.1s var(--ease);transition-delay:calc(var(--i)*70ms)}
+.title.in .w>i{transform:none;opacity:1}
+.js .label.reveal{letter-spacing:.6em;transition:opacity 1s var(--ease),transform 1s var(--ease),letter-spacing 1.4s var(--ease)}
+.js .label.reveal.in{letter-spacing:.3em}
+/* shine sweep on buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn--gold::after{animation:shine 5s 2s infinite}
+@keyframes shine{0%,80%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* highlights shimmer + pulsing dots */
+.highlights li{background:linear-gradient(90deg,var(--ivory) 0%,var(--ivory) 40%,var(--gold-2) 50%,var(--ivory) 60%,var(--ivory) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 6s linear infinite;animation-delay:calc(var(--i,0)*.6s)}
+.highlights li::after{-webkit-text-fill-color:initial;animation:pulse 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.3s);box-shadow:0 0 0 0 rgba(217,164,65,.6)}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,164,65,.6)}70%{box-shadow:0 0 0 10px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
+/* chips pop in */
+.js .card .chips li{opacity:0;transform:scale(.6) translateY(8px);transition:opacity .6s var(--ease),transform .6s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s;transition-delay:calc(.5s + var(--i)*90ms)}
+.js .card.in .chips li{opacity:1;transform:none}
+.card .chips li:hover{background:var(--gold);color:var(--dark)}
+/* WHY cards */
+.why__grid{counter-reset:why}
+.why__card{position:relative;overflow:hidden;isolation:isolate;counter-increment:why;transition:background .4s,transform .5s var(--ease),box-shadow .5s}
+.why__card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(217,164,65,.18),transparent 45%),linear-gradient(0deg,rgba(217,164,65,.12),transparent);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.why__card:hover::before{transform:scaleY(1)}
+.why__card::after{content:"0" counter(why);position:absolute;right:22px;top:14px;z-index:-1;font:600 clamp(56px,6vw,92px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(217,164,65,.35);transition:transform .6s var(--ease),-webkit-text-stroke-color .4s}
+.why__card:hover::after{transform:translateY(-6px) scale(1.08);-webkit-text-stroke-color:var(--gold)}
+.why__card:hover{background:#fffdf7;box-shadow:0 30px 60px -36px rgba(11,26,18,.45);z-index:1}
+.why__card h3{transition:color .4s,transform .5s var(--ease)}
+.why__card:hover h3{color:#7a5410;transform:translateX(6px)}
+.why__card svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) .35s}
+.why__card.in svg path,.no-js .why__card svg path{stroke-dashoffset:0}
+.why__card svg{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.why__card:hover svg{transform:translateY(-6px) rotate(-8deg) scale(1.12)}
+.why__card .bar{position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--leaf));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.why__card:hover .bar{transform:scaleX(1)}
+.js .why__card.reveal{transform:translateY(50px) scale(.96);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease),background .4s,box-shadow .5s;transition-delay:var(--d,0s)}
+.js .why__card.reveal.in{transform:none;filter:none}
+.js .why__card.reveal.in:hover{transform:translateY(-6px);transition-delay:0s}
+/* PROCESS */
+.timeline__no::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(217,164,65,.55);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.timeline li.in .timeline__no{animation:ping 1.2s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(217,164,65,.7)}100%{box-shadow:0 0 0 22px rgba(217,164,65,0)}}
+.timeline li{transition:transform .5s var(--ease)}
+.timeline li:hover{transform:translateY(-6px)}
+.timeline li:hover .timeline__no{background:var(--gold);color:var(--dark)}
+.timeline__no{transition:background .4s,color .4s}
+.timeline .spark{position:absolute;top:24px;left:0;width:7px;height:7px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 14px 4px rgba(233,194,122,.8);z-index:2;transform:translateX(calc(var(--p,1)*var(--tw,0px)));pointer-events:none}
+/* CONTACT */
+.js .details.reveal dt,.js .details.reveal dd{opacity:0;transform:translateX(-18px);transition:all .8s var(--ease)}
+.details.in dt,.details.in dd{opacity:1!important;transform:none!important}
+.details dt:nth-of-type(2),.details dd:nth-of-type(2){transition-delay:.15s!important}
+.details dt:nth-of-type(3),.details dd:nth-of-type(3){transition-delay:.3s!important}
+.js .form.reveal .field{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(.2s + var(--i)*80ms)}
+.form.in .field{opacity:1;transform:none}
+.form{position:relative;overflow:hidden;isolation:isolate}
+.form::before{content:"";position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 70%,rgba(217,164,65,.22) 85%,transparent 100%);animation:spin 9s linear infinite}
+.form::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:5px;background:var(--dark)}
+.field{position:relative}
+.field input,.field select,.field textarea{transition:border-color .3s,box-shadow .3s,background .3s}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(217,164,65,.15),0 10px 30px -10px rgba(217,164,65,.35);background:rgba(247,243,234,.07)}
+/* FOOTER giant word */
+.footer{overflow:hidden}
+.footer__mega{margin:56px 0 0;white-space:nowrap;font:600 clamp(54px,13vw,220px)/.9 var(--serif);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(217,164,65,.45);text-align:center;transform:translateX(var(--fx,0));transition:-webkit-text-stroke-color .5s;user-select:none}
+.footer__mega:hover{-webkit-text-stroke-color:var(--gold)}
+.footer__mega span{background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:shim 5s linear infinite}
+.footer nav a{position:relative}
+.footer nav a::after{content:"";position:absolute;left:0;bottom:8px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.footer nav a:hover::after{transform:scaleX(1);transform-origin:left}
+/* about image glare */
+.about__img{isolation:isolate}
+.about__img .glare{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-100%);animation:glare 6s 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes glare{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (max-width:640px){.light::before,.light::after{width:260px;height:260px}.footer__mega{font-size:15vw}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .title .w>i,.js .card .chips li,.js .form.reveal .field,.js .details.reveal dt,.js .details.reveal dd{opacity:1!important;transform:none!important}
+  .why__card svg path{stroke-dashoffset:0!important}
+  .js .why__card.reveal{filter:none!important}
+}
