@@ -121,8 +121,10 @@ section.dark,.footer{background:var(--dark)}
 /* reveals */
 .js .reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal.in{opacity:1;transform:none}
-.js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
-.js .wipe.in{clip-path:inset(0)}
+.js .wipe{position:relative}
+.js .wipe::before{content:"";position:absolute;inset:0;z-index:2;background:var(--wipe-bg,#0b1a12);transform-origin:bottom;transition:transform 1.3s var(--ease);pointer-events:none}
+.js .wipe.in::before{transform:scaleY(0)}
+.about .wipe{--wipe-bg:#f7f3ea}
 
 /* about */
 .about__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
@@ -280,8 +282,10 @@ section.dark,.footer{background:var(--dark)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .preloader{display:none}
   .js .reveal,.js .kinetic span{opacity:1!important;transform:none!important;filter:none!important}
-  .js .wipe{clip-path:none!important}
+  .js .wipe::before{display:none!important}
   .js .gold-line::after{transform:none!important}
   .dot.is-active i::after{transform:scaleX(1)}
   .cursor{display:none!important}
 }
+
+@media (hover:none),(max-width:768px){.card{transform-style:flat;transform:none!important}.card__img{position:relative;z-index:0}}

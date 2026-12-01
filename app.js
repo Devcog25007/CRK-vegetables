@@ -105,6 +105,8 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     targets.forEach(function (t) { io.observe(t); });
+    setTimeout(function () { targets.forEach(function (t) { if (t.getBoundingClientRect().top < innerHeight) t.classList.add("in"); }); }, 2500);
+    addEventListener("scroll", function () { $$(".wipe:not(.in)").forEach(function (t) { var r = t.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) t.classList.add("in"); }); }, { passive: true });
 
     /* band videos play only while visible */
     var vio = new IntersectionObserver(function (entries) {
