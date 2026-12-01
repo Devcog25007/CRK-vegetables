@@ -42,7 +42,7 @@
   function onScroll() {
     var h = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty("--sp", h > 0 ? (scrollY / h).toFixed(4) : 0);
-    if (mega && !reduce) { var r = mega.getBoundingClientRect(); mega.style.setProperty("--fx", ((r.top - innerHeight) * 0.15).toFixed(1) + "px"); }
+    if (mega && !reduce) { var r = mega.getBoundingClientRect(); mega.style.setProperty("--fx", Math.max(0, (r.top - innerHeight + r.height) * 0.12).toFixed(1) + "px"); }
     tick = false;
   }
   addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });

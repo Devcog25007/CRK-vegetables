@@ -73,7 +73,7 @@ section{position:relative}
 .field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(217,164,65,.15),0 10px 30px -10px rgba(217,164,65,.35);background:rgba(247,243,234,.07)}
 /* FOOTER giant word */
 .footer{overflow:hidden}
-.footer .footer__mega{margin:56px 0 0;white-space:nowrap;font:600 clamp(54px,13vw,220px)/.9 var(--serif);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(217,164,65,.45);text-align:center;transform:translateX(var(--fx,0));transition:-webkit-text-stroke-color .5s;user-select:none}
+.footer .footer__mega{margin:56px 0 0;white-space:nowrap;font:600 clamp(36px,9.5vw,170px)/.9 var(--serif);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(217,164,65,.45);text-align:center;transform:translateY(var(--fx,0));padding:0 12px;transition:-webkit-text-stroke-color .5s;user-select:none}
 .footer .footer__mega:hover{-webkit-text-stroke-color:var(--gold)}
 .footer__mega span{background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:shim 5s linear infinite}
 .footer nav a{position:relative}
@@ -83,7 +83,7 @@ section{position:relative}
 .about__img{isolation:isolate}
 .about__img .glare{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-100%);animation:glare 6s 1.5s ease-in-out infinite;pointer-events:none}
 @keyframes glare{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-@media (max-width:640px){.light::before,.light::after{width:260px;height:260px}.footer .footer__mega{font-size:15vw}}
+@media (max-width:640px){.light::before,.light::after{width:260px;height:260px}.footer .footer__mega{font-size:10.5vw}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important}
   .title .w>i,.js .card .chips li,.js .form.reveal .field,.js .details.reveal dt,.js .details.reveal dd{opacity:1!important;transform:none!important}
